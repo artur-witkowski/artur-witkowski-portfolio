@@ -1,21 +1,21 @@
 ---
-// Legal pages for the Midnight Pantry game: privacy policy and terms of use, in English under
+// Pages of the Midnight Pantry game: its home and support page, privacy policy and terms of use, in English under
 // /midnight-pantry/ and in Polish under /pl/midnight-pantry/. Colours are the game's own.
 interface Props {
   lang: 'en' | 'pl';
   title: string;
   description: string;
-  // the page without the language prefix, e.g. "privacy"
-  page: 'privacy' | 'terms';
+  // the page without the language prefix, e.g. "privacy"; "" is the game's home page
+  page: '' | 'privacy' | 'terms';
 }
 const { lang, title, description, page } = Astro.props;
 const base = 'https://arturwitkowski.com';
 // Cloudflare Pages serves folders with a trailing slash and redirects the bare path there
-const pathFor = (l: 'en' | 'pl', p: string) => `${l === 'pl' ? '/pl' : ''}/midnight-pantry/${p}/`;
+const pathFor = (l: 'en' | 'pl', p: string) => `${l === 'pl' ? '/pl' : ''}/midnight-pantry/${p ? `${p}/` : ''}`;
 const other = lang === 'en' ? 'pl' : 'en';
 const words = {
-  en: { privacy: 'Privacy', terms: 'Terms', switch: 'Polski', by: 'Made by' },
-  pl: { privacy: 'Prywatność', terms: 'Regulamin', switch: 'English', by: 'Autor:' },
+  en: { home: 'Game', privacy: 'Privacy', terms: 'Terms', switch: 'Polski', by: 'Made by' },
+  pl: { home: 'Gra', privacy: 'Prywatność', terms: 'Regulamin', switch: 'English', by: 'Autor:' },
 }[lang];
 ---
 
@@ -98,11 +98,12 @@ const words = {
   </head>
   <body>
     <header class="site-header">
-      <span class="brand">
+      <a class="brand" href={pathFor(lang, '')} style="color: inherit; text-decoration: none">
         <img src="/midnight-pantry/icon.png" alt="" width="40" height="40" />
         Midnight Pantry
-      </span>
+      </a>
       <nav class="site-nav" aria-label="Midnight Pantry">
+        <a href={pathFor(lang, '')} aria-current={page === '' ? 'page' : undefined}>{words.home}</a>
         <a href={pathFor(lang, 'privacy')} aria-current={page === 'privacy' ? 'page' : undefined}>{words.privacy}</a>
         <a href={pathFor(lang, 'terms')} aria-current={page === 'terms' ? 'page' : undefined}>{words.terms}</a>
         <a href={pathFor(other, page)} hreflang={other} lang={other}>{words.switch}</a>
