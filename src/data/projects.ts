@@ -11,7 +11,7 @@ export interface Project {
   // square icon for the project menu; without one the tile shows the first letter of the name
   icon?: string;
   image?: string;
-  // the same picture 800px wide, for phones
+  // the same picture 1200px wide, for phones (the main one is 1800px)
   imageSmall?: string;
   // which part of the image stays in view when it is cropped
   imagePos?: string;
@@ -22,6 +22,9 @@ export interface Project {
   // store pages, shown as buttons next to "Visit"
   stores?: { label: string; url: string; icon: 'apple' | 'play' }[];
 }
+
+// Midnight Pantry is not live on the App Store yet. Put its App Store number here once App Store Connect shows it.
+const MIDNIGHT_PANTRY_APP_STORE_ID = 'TODO';
 
 export const projects: Project[] = [
   {
@@ -38,8 +41,7 @@ export const projects: Project[] = [
     accent: '#F7B9A0',
     icon: '/projects/icons/lockabulary.webp',
     image: '/projects/lockabulary.webp',
-    imageSmall: '/projects/lockabulary-800.webp',
-    imagePos: 'center 40%',
+    imageSmall: '/projects/lockabulary-1200.webp',
     backdrop: '#F6CDB8',
     // one app record for both, so one Apple ID
     stores: [
@@ -61,12 +63,49 @@ export const projects: Project[] = [
     accent: '#FFD66E',
     icon: '/projects/icons/krokiet.webp',
     image: '/projects/krokiet.webp',
-    imageSmall: '/projects/krokiet-800.webp',
-    imagePos: 'center 12%',
+    imageSmall: '/projects/krokiet-1200.webp',
     backdrop: '#FFD66E',
     stores: [
       { label: 'iPhone', url: 'https://apps.apple.com/app/id6813079137', icon: 'apple' },
       { label: 'Android', url: 'https://play.google.com/store/apps/details?id=com.arturwitkowski.krokiet', icon: 'play' },
+    ],
+  },
+  {
+    slug: 'get-diet',
+    name: 'Get Diet',
+    description: {
+      pl: 'SaaS do personalizowanych planów dietetycznych. Algorytm generowania diet, eksport PDF, panel admin, integracja Stripe.',
+      en: 'SaaS for personalized diet plans. Diet generation algorithm, PDF export, admin panel, Stripe integration.',
+    },
+    stack: ['React 18', 'TypeScript', 'Vite', 'Material UI', 'TanStack Query', 'React Hook Form', 'Zustand', 'Framer Motion', 'Stripe'],
+    url: 'https://get-diet.com',
+    type: 'team',
+    highlights: ['Stripe subscriptions', 'PDF generation', 'Health survey system'],
+    accent: '#4ADE80',
+    icon: '/projects/icons/getdiet.webp',
+    image: '/projects/getdiet.webp',
+    imageSmall: '/projects/getdiet-1200.webp',
+    field: 'linear-gradient(135deg, #128a52 0%, #6fdca6 100%)',
+  },
+  {
+    slug: 'midnight-pantry',
+    name: 'Midnight Pantry',
+    description: {
+      pl: 'Gra pixel-art na iOS i Androida, auto-battler na jedną rękę. W dzień kupujesz składniki na półkę lodówki Babci, w nocy same walczą z pleśnią z zamrażalnika. 5 pięter po 4 noce, na końcu każdego boss, a codziennie turniej z tymi samymi dostawami dla wszystkich.',
+      en: 'Pixel-art auto-battler for iOS and Android, played with one hand. By day you stock Grandma\'s fridge with ingredients, at night they fight the freezer mold on their own. 5 floors of 4 nights, a boss at the end of each, and a daily contest where everyone gets the same deliveries.',
+    },
+    stack: ['TypeScript', 'Preact', 'Vite', 'Capacitor', 'Cloudflare Workers', 'D1', 'RevenueCat', 'Playwright', 'Claude Code'],
+    url: '/midnight-pantry/',
+    type: 'solo',
+    highlights: ['Seeded runs replayed from a move log', 'Server checks scores by replaying the run', 'Balance bot plays thousands of runs'],
+    accent: '#F59E42',
+    icon: '/projects/icons/midnight-pantry.webp',
+    image: '/projects/midnight-pantry.webp',
+    imageSmall: '/projects/midnight-pantry-1200.webp',
+    backdrop: '#4B468C',
+    stores: [
+      { label: 'iPhone', url: `https://apps.apple.com/app/id${MIDNIGHT_PANTRY_APP_STORE_ID}`, icon: 'apple' },
+      { label: 'Android', url: 'https://play.google.com/store/apps/details?id=com.arturwitkowski.midnightpantry', icon: 'play' },
     ],
   },
   {
@@ -83,23 +122,6 @@ export const projects: Project[] = [
     accent: '#D9A066',
     icon: '/projects/icons/faunarium.webp',
     image: '/projects/faunarium.webp',
-    imageSmall: '/projects/faunarium-800.webp',
     field: 'linear-gradient(135deg, #2b1a0f 0%, #74492a 100%)',
-  },
-  {
-    slug: 'get-diet',
-    name: 'Get Diet',
-    description: {
-      pl: 'SaaS do personalizowanych planów dietetycznych. Algorytm generowania diet, eksport PDF, panel admin, integracja Stripe.',
-      en: 'SaaS for personalized diet plans. Diet generation algorithm, PDF export, admin panel, Stripe integration.',
-    },
-    stack: ['React 18', 'TypeScript', 'Vite', 'Material UI', 'TanStack Query', 'React Hook Form', 'Zustand', 'Framer Motion', 'Stripe'],
-    url: 'https://get-diet.com',
-    type: 'team',
-    highlights: ['Stripe subscriptions', 'PDF generation', 'Health survey system'],
-    accent: '#4ADE80',
-    icon: '/projects/icons/getdiet.webp',
-    image: '/projects/getdiet.webp',
-    field: 'linear-gradient(135deg, #128a52 0%, #6fdca6 100%)',
   },
 ];

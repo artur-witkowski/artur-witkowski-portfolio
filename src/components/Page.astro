@@ -20,6 +20,22 @@ const shotSizes = '(min-width: 1400px) 763px, (min-width: 1024px) 54vw, 100vw';
 
 interface TechItem { name: string; icon?: string; color?: string }
 
+// Icons for the project stack chips, by the chip's text. A name missing here gets a chip with no icon.
+const stackIconNames: Record<string, string> = {
+  'TypeScript': 'typescript', 'React 18': 'react', 'React 19': 'react', 'React Native': 'react', 'Preact': 'preact',
+  'Vite': 'vite', 'Expo': 'expo', 'Capacitor': 'capacitor', 'Material UI': 'mui', 'TanStack Query': 'reactquery',
+  'React Hook Form': 'reacthookform', 'Zustand': 'zustand', 'Framer Motion': 'framer', 'Stripe': 'stripe',
+  'MapLibre': 'maplibre', 'Hono': 'hono', 'Drizzle ORM': 'drizzle', 'PostgreSQL': 'postgresql', 'PostGIS': 'postgresql',
+  'Bun': 'bun', 'Socket.IO': 'socketdotio', 'Docker': 'docker', 'Turborepo': 'turborepo', 'GitHub Actions': 'githubactions',
+  'Cloudflare Workers': 'cloudflareworkers', 'D1': 'cloudflare', 'RevenueCat': 'revenuecat', 'Claude Code': 'anthropic',
+  'Swift': 'swift', 'SwiftUI': 'swift', 'AppKit': 'apple', 'Screen Time API': 'apple', 'WidgetKit': 'apple',
+  'CloudKit': 'icloud', 'StoreKit': 'appstore', 'Python': 'python',
+};
+function stackIcon(name: string): string | undefined {
+  const icon = stackIconNames[name];
+  return icon ? `/tech/${icon}.svg` : undefined;
+}
+
 // Icons are files in public/tech, already filled with the brand colour.
 // A new one comes from https://cdn.simpleicons.org/<icon>/<hex colour>, saved as <icon>.svg.
 function techIconSrc(tech: TechItem): string | undefined {
@@ -297,18 +313,18 @@ const contactLinks = [
         const typeLabel = project.type === 'solo' ? t('projects.solo', lang) : t('projects.team', lang);
         // on a desktop the first picture is in view on load and is the largest thing painted, so it must not wait
         const eager = i === 0;
-        const srcset = project.imageSmall ? `${project.imageSmall} 800w, ${project.image} 1200w` : undefined;
+        const srcset = project.imageSmall ? `${project.imageSmall} 1200w, ${project.image} 1800w` : undefined;
         return (
           <section id={project.slug} class={`chapter ${i % 2 ? 'chapter--flip' : ''}`} style={`--pa: ${project.accent}`}>
             {project.backdrop ? (
               <div class="chapter__media" style={`background-color: ${project.backdrop}`}>
-                <img class="chapter__shot" src={project.image} srcset={srcset} sizes={srcset && shotSizes} alt={project.name} width="1200" height="675" style={`object-position: ${project.imagePos ?? 'center'}`} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+                <img class="chapter__shot" src={project.image} srcset={srcset} sizes={srcset && shotSizes} alt={project.name} width="1800" height="1080" style={`object-position: ${project.imagePos ?? 'center'}`} loading={eager ? 'eager' : 'lazy'} decoding="async" />
               </div>
             ) : (
               <div class="chapter__media chapter__media--web" style={project.field ? `background: ${project.field}` : undefined}>
                 <div class="chapter__window">
                   <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>{project.url.replace(/^https?:\/\//, '')}</span></div>
-                  <img src={project.image} srcset={srcset} sizes={srcset && shotSizes} alt={project.name} width="1200" height="675" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+                  <img src={project.image} srcset={srcset} sizes={srcset && shotSizes} alt={project.name} width="1800" height="1080" loading={eager ? 'eager' : 'lazy'} decoding="async" />
                 </div>
               </div>
             )}
@@ -326,7 +342,12 @@ const contactLinks = [
                 {project.description[lang]}
               </p>
               <div class="flex flex-wrap gap-1.5 mb-[26px]">
-                {project.stack.map((tech) => <span class="stack-chip">{tech}</span>)}
+                {project.stack.map((tech) => (
+                  <span class="stack-chip">
+                    {stackIcon(tech) && <img src={stackIcon(tech)} alt="" class="stack-chip__icon" width="13" height="13" loading="lazy" />}
+                    {tech}
+                  </span>
+                ))}
               </div>
               <ProjectLinks project={project} lang={lang} />
             </div>
