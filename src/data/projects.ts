@@ -23,8 +23,8 @@ export interface Project {
   stores?: { label: string; url: string; icon: 'apple' | 'play' }[];
 }
 
-// Midnight Pantry is not live on the App Store yet. Put its App Store number here once App Store Connect shows it.
-const MIDNIGHT_PANTRY_APP_STORE_ID = 'TODO';
+// Midnight Pantry's Apple ID from App Store Connect (appstoreconnect.apple.com/apps/<id>)
+const MIDNIGHT_PANTRY_APP_STORE_ID = '6836689640';
 
 export const projects: Project[] = [
   {
