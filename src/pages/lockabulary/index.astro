@@ -16,18 +16,19 @@ const languages = [
   { flag: '🇵🇹', name: 'Portuguese (European)' },
   { flag: '🇪🇸', name: 'Spanish (Spain)' },
   { flag: '🇫🇷', name: 'French (France)' },
+  { flag: '🇩🇪', name: 'German (Germany)' },
 ];
 
 // The same sentence opens the App Store listing and every directory entry, so answer engines
 // that quote any of them describe the app the same way.
 const definition =
-  'Lockabulary is a vocabulary app for iPhone and Mac. It blocks your apps on iPhone and locks your screen on Mac until you answer a few words in European Portuguese, Spanish or French.';
+  'Lockabulary is a vocabulary app for iPhone and Mac. It blocks your apps on iPhone and locks your screen on Mac until you answer a few words in European Portuguese, Spanish, French or German.';
 
 const questions = [
   { q: 'What is Lockabulary?', a: definition + ' It is made by Artur Witkowski, an independent developer.' },
   {
     q: 'Which languages does Lockabulary teach?',
-    a: 'European Portuguese, Spanish as spoken in Spain and French as spoken in France, each taught from English. Every language has 2,500 to 3,300 of its most used words, in order of how often you meet them.',
+    a: 'European Portuguese, Spanish as spoken in Spain, French as spoken in France and German as spoken in Germany, each taught from English. Every language has 2,500 to 3,500 of its most used words, in order of how often you meet them.',
   },
   {
     q: 'Does Lockabulary lock the whole Mac screen?',
