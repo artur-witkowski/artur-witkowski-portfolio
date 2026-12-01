@@ -2,9 +2,9 @@
 import LockabularyPage from '@/components/lockabulary/LockabularyPage.astro';
 ---
 
-<LockabularyPage title="Lockabulary privacy policy" description="How Lockabulary for iPhone and Mac handles personal data: no account, no analytics, progress in your private iCloud." path="lockabulary/privacy">
+<LockabularyPage title="Lockabulary privacy policy" description="How Lockabulary for iPhone, Mac and Android handles personal data: no account, no analytics, progress in your private iCloud or Android backup." path="lockabulary/privacy">
   <h1>Lockabulary privacy policy</h1>
-  <p class="soft">Last updated 27 October 2026</p>
+  <p class="soft">Last updated 1 December 2026</p>
 
   <ol class="toc">
     <li><a href="#scope">Introduction and scope</a></li>
@@ -28,13 +28,14 @@ import LockabularyPage from '@/components/lockabulary/LockabularyPage.astro';
     <li><a href="#us">Residents of the United States</a></li>
     <li><a href="#security">Security</a></li>
     <li><a href="#changes">Changes to this policy</a></li>
+    <li><a href="#android">Lockabulary for Android</a></li>
     <li><a href="#contact">Contact</a></li>
   </ol>
 
   <h2 id="scope">1. Introduction and scope</h2>
-  <p class="c">1.1 This privacy policy explains how personal data is processed in connection with Lockabulary for iPhone and Lockabulary for Mac, as distributed through the Apple App Store (together, the "Apps"), and the web page at arturwitkowski.com/lockabulary (the "Website").</p>
+  <p class="c">1.1 This privacy policy explains how personal data is processed in connection with Lockabulary for iPhone and Lockabulary for Mac, as distributed through the Apple App Store, and Lockabulary for Android, as distributed through Google Play (together, the "Apps"), and the web page at arturwitkowski.com/lockabulary (the "Website").</p>
   <p class="c">1.2 "Personal data" has the meaning given in Article 4(1) of Regulation (EU) 2016/679 (the "GDPR"). "You" means the person using the Apps or the Website.</p>
-  <p class="c">1.3 This policy is provided in accordance with Articles 13 and 14 of the GDPR, the GDPR as retained in the law of the United Kingdom (the "UK GDPR"), and the Apple App Store Review Guidelines.</p>
+  <p class="c">1.3 This policy is provided in accordance with Articles 13 and 14 of the GDPR, the GDPR as retained in the law of the United Kingdom (the "UK GDPR"), the Apple App Store Review Guidelines and the Google Play Developer Program Policies.</p>
 
   <h2 id="controller">2. Who is responsible for your data</h2>
   <p class="c">2.1 The Apps and the Website are provided by:</p>
@@ -44,8 +45,8 @@ import LockabularyPage from '@/components/lockabulary/LockabularyPage.astro';
 
   <h2 id="summary">3. Summary</h2>
   <p class="c">3.1 The Apps have no user accounts, display no advertising, contain no analytics, tracking or other third-party software, and do not communicate with any server operated by the Developer.</p>
-  <p class="c">3.2 The Apps do not collect personal data automatically. Your learning data and settings are stored on your devices and, if you use iCloud, in your private iCloud database, which the Developer cannot access.</p>
-  <p class="c">3.3 The Developer receives personal data only when you choose to send an email, including a bug report or a suggestion (section 7), and when Apple makes certain information available to the Developer under Apple's own terms (section 8).</p>
+  <p class="c">3.2 The Apps do not collect personal data automatically. Your learning data and settings are stored on your devices and, if you use iCloud, in your private iCloud database, or on Android in your Android backup, neither of which the Developer can access.</p>
+  <p class="c">3.3 The Developer receives personal data only when you choose to send an email, including a bug report or a suggestion (section 7), and when Apple or Google makes certain information available to the Developer under its own terms (sections 8 and 22).</p>
 
   <h2 id="device">4. Data processed only on your device</h2>
   <p class="c">4.1 <b>Learning data and settings.</b> The Apps store on your device the words you study, a record of each answer you give with its time and result, your progress and statistics, your schedule and your settings. This data is used solely to provide the Apps' functionality and is not transmitted to the Developer.</p>
@@ -168,7 +169,19 @@ import LockabularyPage from '@/components/lockabulary/LockabularyPage.astro';
   <p class="c">21.1 The Developer may amend this policy to reflect changes in the Apps, the Website or the law. The current version is always published on this page with its effective date.</p>
   <p class="c">21.2 Where a change materially affects how your personal data is processed, the Developer will give notice on this page before the change takes effect. Earlier versions are available on request.</p>
 
-  <h2 id="contact">22. Contact</h2>
+  <h2 id="android">22. Lockabulary for Android</h2>
+  <p class="c">22.1 <b>Scope.</b> Sections 1 to 21 apply to Lockabulary for Android, with the differences set out in this section. Where they refer to iCloud, StoreKit, Screen Time or other Apple services, the Android App uses the Google and Android features described here instead.</p>
+  <p class="c">22.2 <b>Accessibility service.</b> The Android App's lock uses an Android accessibility service, which you turn on yourself in Android's settings after the App explains what it does and asks for your agreement. The service receives only a notice that the app in the foreground has changed, with that app's package name. The App uses it solely to count the minutes you spend in the apps you selected and to show a quiz when your limit is reached. The service cannot read the content of the screen, does not read what you type and transmits nothing off your device. The package names of the apps you selected are stored only on your device. You can turn the service off at any time in Android's accessibility settings, and the App then stops locking apps.</p>
+  <p class="c">22.3 <b>Installed apps.</b> To let you choose which apps to lock, the Android App reads the list of installed apps that have a launcher icon. This list is shown to you on your device and is not stored or transmitted, apart from the apps you select.</p>
+  <p class="c">22.4 <b>Diagnostic logs.</b> The Android App keeps the diagnostic log described in section 4.6, limited to approximately 2 MB, and a second log of the lock service that records when the service starts and stops and the package name of a selected app when a quiz is shown over it. Both logs remain on your device unless you attach them to a bug report you send yourself (section 7). The "Report a bug" function opens the Android share sheet, and nothing is sent until you choose an email application and send the message.</p>
+  <p class="c">22.5 <b>Backup instead of iCloud.</b> The Android App does not use iCloud. If Android backup is turned on for your Google Account, Android copies the App's progress and settings to your backup and restores them when you set up a new phone. The diagnostic logs and the device identifier are excluded. The backup is provided to you by Google under Google's terms and privacy policy (<a href="https://policies.google.com/privacy">policies.google.com/privacy</a>), and the Developer cannot access it. You can turn backup off in Android's settings.</p>
+  <p class="c">22.6 <b>Purchases.</b> Subscriptions, free trials and one-time purchases in the Android App are processed by Google Play. The Developer does not receive your name, email address or payment details. The App checks your purchases on your device using the Google Play Billing Library. Google provides the Developer with order and subscription reports in the Google Play Console, which may include an order number and the country of purchase. Subscriptions and refunds are managed through Google Play, under Payments &amp; subscriptions. A purchase made on Google Play does not unlock the Apple versions of the App, and the reverse.</p>
+  <p class="c">22.7 <b>Information Google makes available.</b> Google provides the Developer, under its own privacy policy, with crash and performance reports (Android vitals) if you allow your device to share usage and diagnostics, aggregated statistics on installs and use, and the ratings and reviews you publish on Google Play. The App may show Google Play's in-app review prompt; Google decides when it appears and processes any rating you give. The Developer uses this information only for the purposes and on the legal basis stated in section 8.2.</p>
+  <p class="c">22.8 <b>Other features.</b> Words are pronounced by the text-to-speech engine installed on your device. Reminders and lock warnings are scheduled locally, and Android asks for your permission before the App can show notifications. The home screen widgets show your words and statistics to anyone who can see your home screen.</p>
+  <p class="c">22.9 <b>Recipients.</b> In addition to the service providers in section 10.2, Google acts independently, under its own terms and privacy policy, in providing Google Play, purchases, backup and the other Google services referred to in this section. For users in the European Economic Area, these services are provided by Google Ireland Limited.</p>
+  <p class="c">22.10 <b>Deleting your data.</b> Uninstalling the App removes all data it stored on your phone and stops the lock. To delete a copy in your Android backup, delete the backup in your Google Account or in Android's backup settings.</p>
+
+  <h2 id="contact">23. Contact</h2>
   <p class="c">Questions, requests and complaints concerning this policy or your personal data may be sent to <a href="mailto:contact@arturwitkowski.com">contact@arturwitkowski.com</a> or by post to the address in section 2.</p>
 </LockabularyPage>
 
