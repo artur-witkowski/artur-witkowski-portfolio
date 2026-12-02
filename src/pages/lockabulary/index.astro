@@ -105,11 +105,10 @@ const jsonLd = [
         <h1>Lockabulary locks your screen <em>until you answer a few words.</em></h1>
         <p class="lead">{definition}</p>
         <div class="cta-row">
-          <a class="store-btn" href={appStoreUrl}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.38-.92-2.4-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.1 1.76-.96 2.8 1.01.08 2.05-.52 2.68-1.28z" /></svg>
-              <span><small>Download on the</small>App Store</span>
-            </a>
-          <a class="play-badge" href={playUrl}>
+          <a class="store-badge" href={appStoreUrl}>
+            <img src="/lockabulary/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" />
+          </a>
+          <a class="store-badge" href={playUrl}>
             <img src="/lockabulary/google-play-badge.png" alt="Get it on Google Play" width="564" height="168" />
           </a>
           <a class="ghost-btn" href="#how">See how it works</a>
@@ -310,19 +309,10 @@ const jsonLd = [
   .hero { display: grid; grid-template-columns: 1fr; gap: 40px; padding-top: 28px; align-items: center; }
   @media (min-width: 960px) { .hero { grid-template-columns: 1fr 1.05fr; gap: 24px; padding-top: 48px; } }
   .cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-  .store-btn {
-    display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px 11px 16px;
-    background: #3A2A2A; color: #FFF8EC; border-radius: 16px; text-decoration: none;
-    box-shadow: 0 6px 0 #1d1413; font-weight: 700; font-size: 18px; line-height: 1.1;
-    transition: transform .2s ease, box-shadow .2s ease;
-  }
-  .store-btn svg { width: 28px; height: 28px; fill: currentColor; }
-  .store-btn small { display: block; font-size: 12px; font-weight: 600; opacity: .8; letter-spacing: .02em; }
-  a.store-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 0 #1d1413; }
-  /* Google's own badge, unchanged, at the App Store button's height */
-  .play-badge { display: inline-flex; transition: transform .2s ease; }
-  .play-badge img { display: block; height: 56px; width: auto; }
-  .play-badge:hover { transform: translateY(-2px); }
+  /* Apple's and Google's own badges, unchanged, at the same height */
+  .store-badge { display: inline-flex; transition: transform .2s ease; }
+  .store-badge img { display: block; height: 56px; width: auto; }
+  .store-badge:hover { transform: translateY(-2px); }
   .ghost-btn {
     display: inline-flex; align-items: center; padding: 14px 20px; border-radius: 16px;
     border: 3px solid var(--line); background: var(--card); color: var(--ink);
@@ -450,8 +440,6 @@ const jsonLd = [
   /* The ink pieces vanish on the dark background, so they turn light there */
   @media (prefers-color-scheme: dark) {
     .pill { background: #FFE2A0; color: #3A2A2A; }
-    .store-btn { background: #FFF8EC; color: #3A2A2A; box-shadow: 0 6px 0 #0f0a09; }
-    a.store-btn:hover { box-shadow: 0 8px 0 #0f0a09; }
     .privacy { background: #1F8A8A; }
     .privacy li { background: #FFF8EC; }
   }
