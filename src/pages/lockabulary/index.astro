@@ -3,6 +3,7 @@ import LockabularyPage from '@/components/lockabulary/LockabularyPage.astro';
 
 // One app record covers iPhone and Mac, so one link
 const appStoreUrl = 'https://apps.apple.com/app/id6827322789';
+const playUrl = 'https://play.google.com/store/apps/details?id=com.arturwitkowski.lockabulary';
 
 const paces = [
   { name: 'Relaxed', minutes: 5, every: '50–70', fresh: 5 },
@@ -51,8 +52,8 @@ const questions = [
     a: 'Reviews follow FSRS, the spaced repetition algorithm Anki also uses. A new word comes back once after 25 minutes, then FSRS spaces the reviews across days so that you remember about 90% of them.',
   },
   {
-    q: 'Is there an Android or Windows version of Lockabulary?',
-    a: 'No. Lockabulary runs on iPhone with iOS 26 and on Mac with macOS 26, or later. An older Android project with the same name is unrelated.',
+    q: 'Is there an Android version of Lockabulary?',
+    a: 'Yes, on Google Play since December 2026. On Android it blocks the apps you pick until you answer a few words, like on iPhone. A purchase on Google Play does not carry over to iPhone or Mac, and progress does not sync between Android and Apple devices. There is no Windows version. An older Android project called Lockabulary is unrelated.',
   },
 ];
 
@@ -66,12 +67,12 @@ const jsonLd = [
     image: 'https://arturwitkowski.com/lockabulary/icon.png',
     screenshot: 'https://arturwitkowski.com/lockabulary/og.jpg',
     applicationCategory: 'EducationalApplication',
-    operatingSystem: 'iOS 26, macOS 26',
+    operatingSystem: 'iOS 26, macOS 26, Android 8',
     inLanguage: 'en',
     datePublished: '2026-11-07',
     downloadUrl: appStoreUrl,
     installUrl: appStoreUrl,
-    sameAs: [appStoreUrl],
+    sameAs: [appStoreUrl, playUrl],
     author: { '@type': 'Person', name: 'Artur Witkowski', url: 'https://arturwitkowski.com/en/' },
     offers: [
       { '@type': 'Offer', name: 'Yearly, after 14 days free', price: '12.99', priceCurrency: 'USD' },
@@ -101,7 +102,7 @@ const jsonLd = [
     {/* ===== HERO ===== */}
     <section class="hero wrap">
       <div class="hero-copy">
-        <span class="pill">For iPhone and Mac</span>
+        <span class="pill">For iPhone, Mac and Android</span>
         <h1>Lockabulary locks your screen <em>until you answer a few words.</em></h1>
         <p class="lead">{definition}</p>
         <div class="cta-row">
@@ -109,9 +110,13 @@ const jsonLd = [
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.38-.92-2.4-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.1 1.76-.96 2.8 1.01.08 2.05-.52 2.68-1.28z" /></svg>
               <span><small>Download on the</small>App Store</span>
             </a>
+          <a class="store-btn" href={playUrl}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l.1.1 9.3-9.3v-.2L4.7 2.2l-.1.1zm12.5 12.5-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.7 2.1-.1-.1zm-.1.1L13.8 12l-9.2 9.7c.3.4.9.4 1.6 0l10.8-6.8m0-5.8L6.2 2.3c-.7-.4-1.3-.4-1.6 0l9.2 9.7 3.2-3.2z" /></svg>
+              <span><small>Get it on</small>Google Play</span>
+            </a>
           <a class="ghost-btn" href="#how">See how it works</a>
         </div>
-        <p class="fine">14 days free. One purchase covers your iPhone and your Mac.</p>
+        <p class="fine">14 days free. One purchase covers your iPhone and your Mac. Android is bought separately on Google Play.</p>
       </div>
 
       <div class="hero-art" aria-hidden="true">
@@ -210,7 +215,7 @@ const jsonLd = [
         <div class="plan">
           <h3>Yearly</h3>
           <p class="price"><b>$12.99</b> a year</p>
-          <p class="soft">Starts with 14 days free. Cancel any time in your Apple Account settings.</p>
+          <p class="soft">Starts with 14 days free. Cancel any time in your Apple Account settings, or in Google Play on Android.</p>
         </div>
         <div class="plan featured">
           <span class="badge">Pay once</span>
@@ -219,7 +224,7 @@ const jsonLd = [
           <p class="soft">Keep it for good. Launch price.</p>
         </div>
       </div>
-      <p class="soft note">Both cover iPhone and Mac. Prices are in US dollars; the App Store shows yours.</p>
+      <p class="soft note">Both cover iPhone and Mac. Android has the same prices on Google Play, as a separate purchase. Prices are in US dollars; the store shows yours.</p>
     </section>
 
     {/* ===== PRIVACY ===== */}
@@ -232,7 +237,7 @@ const jsonLd = [
           <li>No analytics</li>
           <li>No server</li>
         </ul>
-        <p>Your progress stays on your devices and in your own iCloud. <a href="/lockabulary/privacy/">Read the privacy policy</a>.</p>
+        <p>Your progress stays on your devices and in your own iCloud, or in your Android backup. <a href="/lockabulary/privacy/">Read the privacy policy</a>.</p>
       </div>
     </section>
 
@@ -248,7 +253,7 @@ const jsonLd = [
           </details>
         ))}
       </div>
-      <p class="soft note">Lockabulary 1.0 came out on 7 November 2026. This page was updated on 16 November 2026.</p>
+      <p class="soft note">Lockabulary 1.0 came out on 7 November 2026. This page was updated on 2 December 2026.</p>
     </section>
 
     {/* ===== HELP ===== */}

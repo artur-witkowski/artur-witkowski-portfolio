@@ -31,10 +31,10 @@ export const projects: Project[] = [
     slug: 'lockabulary',
     name: 'Lockabulary',
     description: {
-      pl: 'Aplikacja na iPhone\'a i Maca do nauki portugalskich, hiszpańskich, francuskich i niemieckich słówek. Na telefonie blokuje aplikacje, w których tracisz czas, dopóki nie odpowiesz na kilka pytań. Na Macu co 15 do 70 minut pracy rozmywa ekran na krótki quiz.',
-      en: 'iPhone and Mac app for learning Portuguese, Spanish, French and German vocabulary. On the phone it locks the apps you lose time in until you answer a few words. On the Mac it blurs the screen for a short quiz every 15 to 70 minutes of work.',
+      pl: 'Aplikacja na iPhone\'a, Maca i Androida do nauki portugalskich, hiszpańskich, francuskich i niemieckich słówek. Na telefonie blokuje aplikacje, w których tracisz czas, dopóki nie odpowiesz na kilka pytań. Na Macu co 15 do 70 minut pracy rozmywa ekran na krótki quiz.',
+      en: 'iPhone, Mac and Android app for learning Portuguese, Spanish, French and German vocabulary. On the phone it locks the apps you lose time in until you answer a few words. On the Mac it blurs the screen for a short quiz every 15 to 70 minutes of work.',
     },
-    stack: ['Swift', 'SwiftUI', 'AppKit', 'Screen Time API', 'CloudKit', 'StoreKit', 'WidgetKit', 'Python', 'Claude Code'],
+    stack: ['Swift', 'SwiftUI', 'AppKit', 'Screen Time API', 'CloudKit', 'StoreKit', 'WidgetKit', 'Kotlin', 'Jetpack Compose', 'Python', 'Claude Code'],
     url: '/lockabulary/',
     type: 'solo',
     highlights: ['Screen Time shield on iPhone', 'CloudKit sync with no server', 'FSRS spaced repetition'],
@@ -47,6 +47,7 @@ export const projects: Project[] = [
     stores: [
       { label: 'iPhone', url: 'https://apps.apple.com/app/id6827322789?platform=iphone', icon: 'apple' },
       { label: 'Mac', url: 'https://apps.apple.com/app/id6827322789?platform=mac', icon: 'apple' },
+      { label: 'Android', url: 'https://play.google.com/store/apps/details?id=com.arturwitkowski.lockabulary', icon: 'play' },
     ],
   },
   {
