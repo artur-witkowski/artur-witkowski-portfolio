@@ -31,8 +31,8 @@ export const projects: Project[] = [
     slug: 'lockabulary',
     name: 'Lockabulary',
     description: {
-      pl: 'Aplikacja na iPhone\'a, Maca i Androida do nauki portugalskich, hiszpańskich, francuskich i niemieckich słówek. Na telefonie blokuje aplikacje, w których tracisz czas, dopóki nie odpowiesz na kilka pytań. Na Macu co 15 do 70 minut pracy rozmywa ekran na krótki quiz.',
-      en: 'iPhone, Mac and Android app for learning Portuguese, Spanish, French and German vocabulary. On the phone it locks the apps you lose time in until you answer a few words. On the Mac it blurs the screen for a short quiz every 15 to 70 minutes of work.',
+      pl: 'Aplikacja na telefon i Maca do nauki portugalskich, hiszpańskich, francuskich i niemieckich słówek. Na iPhonie i Androidzie blokuje aplikacje, w których tracisz czas, dopóki nie odpowiesz na kilka pytań. Na Macu co 15 do 70 minut pracy rozmywa ekran na krótki quiz.',
+      en: 'Phone and Mac app for learning Portuguese, Spanish, French and German vocabulary. On iPhone and Android it locks the apps you lose time in until you answer a few words. On the Mac it blurs the screen for a short quiz every 15 to 70 minutes of work.',
     },
     stack: ['Swift', 'SwiftUI', 'AppKit', 'Screen Time API', 'CloudKit', 'StoreKit', 'WidgetKit', 'Kotlin', 'Jetpack Compose', 'Python', 'Claude Code'],
     url: '/lockabulary/',

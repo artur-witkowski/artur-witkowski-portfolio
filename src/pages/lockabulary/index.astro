@@ -20,10 +20,9 @@ const languages = [
   { flag: '🇩🇪', name: 'German (Germany)' },
 ];
 
-// The same sentence opens the App Store listing and every directory entry, so answer engines
-// that quote any of them describe the app the same way.
+// Answer engines quote this sentence, so the store listings and directory entries should say the same.
 const definition =
-  'Lockabulary is a vocabulary app for iPhone and Mac. It blocks your apps on iPhone and locks your screen on Mac until you answer a few words in European Portuguese, Spanish, French or German.';
+  'Lockabulary is a vocabulary app for your phone and your Mac. It blocks the apps you pick on iPhone or Android and locks your screen on Mac until you answer a few words in European Portuguese, Spanish, French or German.';
 
 const questions = [
   { q: 'What is Lockabulary?', a: definition + ' It is made by Artur Witkowski, an independent developer.' },
@@ -36,12 +35,12 @@ const questions = [
     a: 'Yes. Lockabulary is a Mac menu bar app. A countdown in the menu bar gives you two minutes, then every display blurs and a short quiz opens, usually for under a minute. It waits during calls and in apps you mark. Force Quit, logging out and restarting keep working, and "Emergency exit…" closes a quiz with Touch ID or your Mac password.',
   },
   {
-    q: 'How does Lockabulary block apps on iPhone?',
-    a: "Through Apple's Screen Time. You pick the apps, and after the minutes you choose in them a shield covers them until you answer a short quiz. You can pause the lock or turn it off in Settings.",
+    q: 'How does Lockabulary block apps on my phone?',
+    a: "You pick the apps, and after the minutes you choose in them a short quiz covers them until you answer it. On iPhone this goes through Apple's Screen Time. On Android it uses an accessibility service that only sees which app is open. You can pause the lock or turn it off in Settings.",
   },
   {
     q: 'How much does Lockabulary cost?',
-    a: 'The download is free and everything works for 14 days. After that it is $12.99 a year or $19.99 once. Either one covers your iPhone and your Mac, with no account and no ads.',
+    a: 'The download is free and everything works for 14 days. After that it is $12.99 a year or $19.99 once. On iPhone and Mac one purchase covers both. On Android you buy it on Google Play, at the same prices. No account and no ads.',
   },
   {
     q: 'How is Lockabulary different from Duolingo, Anki, one sec or Opal?',
@@ -92,7 +91,7 @@ const jsonLd = [
 ---
 
 <LockabularyPage
-  title="Lockabulary: vocabulary app that locks your iPhone apps and your Mac"
+  title="Lockabulary: vocabulary app that locks your phone apps and your Mac"
   description={definition}
   path="lockabulary"
   jsonLd={jsonLd}
@@ -102,7 +101,7 @@ const jsonLd = [
     {/* ===== HERO ===== */}
     <section class="hero wrap">
       <div class="hero-copy">
-        <span class="pill">For iPhone, Mac and Android</span>
+        <span class="pill">For iPhone, Android and Mac</span>
         <h1>Lockabulary locks your screen <em>until you answer a few words.</em></h1>
         <p class="lead">{definition}</p>
         <div class="cta-row">
@@ -110,13 +109,12 @@ const jsonLd = [
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.38-.92-2.4-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.1 1.76-.96 2.8 1.01.08 2.05-.52 2.68-1.28z" /></svg>
               <span><small>Download on the</small>App Store</span>
             </a>
-          <a class="store-btn" href={playUrl}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l.1.1 9.3-9.3v-.2L4.7 2.2l-.1.1zm12.5 12.5-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.7 2.1-.1-.1zm-.1.1L13.8 12l-9.2 9.7c.3.4.9.4 1.6 0l10.8-6.8m0-5.8L6.2 2.3c-.7-.4-1.3-.4-1.6 0l9.2 9.7 3.2-3.2z" /></svg>
-              <span><small>Get it on</small>Google Play</span>
-            </a>
+          <a class="play-badge" href={playUrl}>
+            <img src="/lockabulary/google-play-badge.png" alt="Get it on Google Play" width="564" height="168" />
+          </a>
           <a class="ghost-btn" href="#how">See how it works</a>
         </div>
-        <p class="fine">14 days free. One purchase covers your iPhone and your Mac. Android is bought separately on Google Play.</p>
+        <p class="fine">14 days free. On iPhone and Mac one purchase covers both. Android is a separate purchase on Google Play.</p>
       </div>
 
       <div class="hero-art" aria-hidden="true">
@@ -137,16 +135,16 @@ const jsonLd = [
       <div class="two">
         <article class="panel">
           <div class="panel-art art-phone">
-            <div class="phone cut"><img src="/lockabulary/locked.webp" alt="Lockabulary on iPhone: your apps are locked, start the quiz" width="660" height="1434" loading="lazy" /></div>
+            <div class="phone cut"><img src="/lockabulary/locked.webp" alt="Lockabulary on a phone: your apps are locked, start the quiz" width="660" height="1434" loading="lazy" /></div>
           </div>
           <div class="panel-copy">
-            <h3>On iPhone, your apps wait for a few words</h3>
+            <h3>On your phone, your apps wait for a few words</h3>
             <ol class="steps">
               <li>Pick the apps that eat your time.</li>
-              <li>After the minutes you choose in them, Screen Time locks them.</li>
+              <li>After the minutes you choose in them, Lockabulary locks them.</li>
               <li>Answer a few questions and you're back in.</li>
             </ol>
-            <p class="soft">Screen Time keeps the list of apps to itself, so Lockabulary never learns which ones they are.</p>
+            <p class="soft">On iPhone, Screen Time keeps the list of apps to itself, so Lockabulary never learns which ones they are. On Android the list never leaves your phone.</p>
           </div>
         </article>
 
@@ -224,7 +222,7 @@ const jsonLd = [
           <p class="soft">Keep it for good. Launch price.</p>
         </div>
       </div>
-      <p class="soft note">Both cover iPhone and Mac. Android has the same prices on Google Play, as a separate purchase. Prices are in US dollars; the store shows yours.</p>
+      <p class="soft note">On iPhone and Mac either plan covers both. On Android the same plans are a separate purchase on Google Play. Prices are in US dollars; the store shows yours.</p>
     </section>
 
     {/* ===== PRIVACY ===== */}
@@ -266,16 +264,16 @@ const jsonLd = [
       </div>
       <div class="faq">
         <details>
-          <summary>The lock on my iPhone doesn't start</summary>
-          <p>Open Settings in Lockabulary and check three things: Screen Time access is allowed, at least one app is chosen under "Apps to lock", and the current time is inside your hours. "Test the lock" locks the chosen apps after 2 minutes of use, at any hour.</p>
+          <summary>The lock on my phone doesn't start</summary>
+          <p>Open Settings in Lockabulary and check three things: the lock has its permission (Screen Time access on iPhone, the accessibility service on Android), at least one app is chosen under "Apps to lock", and the current time is inside your hours. "Test the lock" locks the chosen apps after 2 minutes of use, at any hour.</p>
         </details>
         <details>
           <summary>My progress isn't on my other device</summary>
-          <p>Both devices need to be signed in to the same Apple Account with iCloud turned on. Progress syncs through your private iCloud database. "Sync now" in Settings asks for the latest right away.</p>
+          <p>Sync works between iPhone and Mac. Both need to be signed in to the same Apple Account with iCloud turned on. Progress syncs through your private iCloud database. "Sync now" in Settings asks for the latest right away.</p>
         </details>
         <details>
           <summary>I bought it on one device. What about the other?</summary>
-          <p>Lockabulary is a single purchase for iPhone and Mac. On the second device, download it from the App Store with the same Apple Account, and "Restore purchase" in Settings picks it up.</p>
+          <p>On iPhone and Mac, Lockabulary is a single purchase. On the second device, download it from the App Store with the same Apple Account, and "Restore purchase" in Settings picks it up.</p>
         </details>
         <details>
           <summary>How do I get out of a quiz on the Mac?</summary>
@@ -321,6 +319,10 @@ const jsonLd = [
   .store-btn svg { width: 28px; height: 28px; fill: currentColor; }
   .store-btn small { display: block; font-size: 12px; font-weight: 600; opacity: .8; letter-spacing: .02em; }
   a.store-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 0 #1d1413; }
+  /* Google's own badge, unchanged, at the App Store button's height */
+  .play-badge { display: inline-flex; transition: transform .2s ease; }
+  .play-badge img { display: block; height: 56px; width: auto; }
+  .play-badge:hover { transform: translateY(-2px); }
   .ghost-btn {
     display: inline-flex; align-items: center; padding: 14px 20px; border-radius: 16px;
     border: 3px solid var(--line); background: var(--card); color: var(--ink);
