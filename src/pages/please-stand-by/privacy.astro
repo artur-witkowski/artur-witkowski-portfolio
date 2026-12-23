@@ -1,0 +1,104 @@
+---
+import PleaseStandByPage from '@/components/please-stand-by/PleaseStandByPage.astro';
+// The text comes from docs/privacy-policy.md in the game's repo, with its blanks filled in and the browser version,
+// which is not public, replaced by a section about these pages.
+---
+
+<PleaseStandByPage
+  lang="en"
+  page="privacy"
+  title="Please Stand By privacy policy"
+  description="How the game Please Stand By for iPhone and Android handles personal data: it has no accounts, ads or tracking, keeps your progress on your phone, and contacts a server only for the one purchase inside it and for anonymous play statistics."
+>
+  <h1>Privacy policy</h1>
+  <p class="soft">Effective 23 December 2026</p>
+
+  <p class="card">In short, the game has no accounts, no ads and no tracking, and keeps your progress on your phone. It contacts a server to sell, check and restore the one purchase inside it, under a random id that is tied to no name, and to send anonymous counts of how nights go, which carry no id that lasts. Apart from that we see personal data only if you write to us.</p>
+
+  <h2 id="s1">1. Who we are and what this Policy covers</h2>
+  <p>1.1 Please Stand By is published by Artur Witkowski, a sole trader, ul. Stefana Batorego 23/7, 81-365 Gdynia, Poland, NIP 5862405430, REGON 528542614. For the limited personal data described in sections 6, 7 and 8, Artur Witkowski is the data controller.</p>
+  <p>1.2 This Policy covers the Game on iOS and on Android, and the Website. It does not cover the App Store, Google Play, your device's operating system or any other service run by someone else.</p>
+  <p>1.3 There is no data protection officer and no appointed representative. Send any privacy question or request to <a href="mailto:contact@arturwitkowski.com">contact@arturwitkowski.com</a>.</p>
+  <h2 id="s2">2. Definitions</h2>
+  <p>In this Policy:</p>
+  <ul>
+    <li>"Game" means Please Stand By for iOS and for Android.</li>
+    <li>"we", "us" and "our" mean Artur Witkowski.</li>
+    <li>"Personal Data" means any information relating to an identified or identifiable living person.</li>
+    <li>"Saved Data" means the information the Game writes to your device, listed in clause 4.1.</li>
+    <li>"Platform Provider" means Apple or Google, as the operator of the store and operating system through which you obtained the Game.</li>
+    <li>"Website" means the pages of the Game at arturwitkowski.com/please-stand-by.</li>
+  </ul>
+  <h2 id="s3">3. Summary</h2>
+  <p>3.1 The Game has no accounts, no advertising, no crash reporting and no tracking. It sends anonymous play statistics, described in clauses 6.10 to 6.12.</p>
+  <p>3.2 The Game is free to start, and one purchase inside it unlocks the rest. To offer, check and restore that purchase the Game contacts RevenueCat, a service that checks purchases with Apple and Google. Clauses 6.5 to 6.9 say what is sent. The only other network requests the Game makes are the play statistics of clauses 6.10 to 6.12. Everything else it needs is contained in the installed app, and it plays with the device offline.</p>
+  <p>3.3 The Game saves your progress and settings on your device only. We cannot see or retrieve them.</p>
+  <p>3.4 Apart from the purchase record in clause 6.5, we receive Personal Data only if you write to us, or if you join a pre-release test. Section 7 explains both.</p>
+  <h2 id="s4">4. Data stored on your device</h2>
+  <p>4.1 The Game stores the following on your device so that it can function:</p>
+  <p class="sub">(a) progress, namely the number of sessions played and won and the difficulty levels unlocked;</p>
+  <p class="sub">(b) settings for sound, music and screen shake;</p>
+  <p class="sub">(c) records, namely best times and furthest progress;</p>
+  <p class="sub">(d) lifetime play statistics;</p>
+  <p class="sub">(e) the item combinations you have discovered;</p>
+  <p class="sub">(f) the state of an unfinished session, so that you can resume it, including one small image of the in-game scene, which the Game generates itself and which is not a photograph or a capture of anything outside the Game;</p>
+  <p class="sub">(g) the text of the most recent internal error, kept for diagnostic purposes and never transmitted.</p>
+  <p>4.2 Saved Data contains no name, contact detail, account, advertising identifier or other device or installation identifier. The only identifier the Game creates is the random purchase id of clause 6.5, which is not part of Saved Data.</p>
+  <p>4.2a The Game also keeps on your device whether the full version is unlocked, so that it opens the same way without a connection. ERASE ALL does not remove it.</p>
+  <p>4.3 In the iOS and Android apps, Saved Data is held in the Game's private storage area and duplicated in the operating system's app preferences storage, so that it is not lost if the system clears the first copy.</p>
+  <p>4.4 Saved Data is not sent to us, to RevenueCat, to Aptabase or to anyone else by the Game. The storage is strictly necessary to provide the Game you have asked for, so the Game does not ask for consent to it. The Game sets no cookies.</p>
+  <p>4.5 The Game reads your device's screen dimensions to lay out the picture and reads the device clock to display the time on one screen. Neither is stored beyond what clause 4.1 describes, and neither leaves your device.</p>
+  <h2 id="s5">5. Permissions, network use and backups</h2>
+  <p>5.1 The Game requests no access to your camera, microphone, location, photos, contacts, Bluetooth, motion sensors or notifications. It sends no notifications. The Android app declares the general internet permission because the software component that displays the Game requires it, and the billing permission that purchases through Google Play need. The Game uses the internet permission only for the purchase described in clauses 6.5 to 6.9 and the play statistics described in clauses 6.10 to 6.12. The Game keeps the screen awake while you play.</p>
+  <p>5.2 The Android app currently permits Android's own backup function. If you have backup turned on in your device settings, Android may copy Saved Data to your Google account and restore it on another device. Google carries out that backup under its own terms and privacy policy. We have no access to it.</p>
+  <p>5.3 If you back up your iPhone or iPad to iCloud or to a computer, the backup may include Saved Data, as it does for other apps. Apple, or you, control that backup. We have no access to it.</p>
+  <h2 id="s6">6. Third parties</h2>
+  <p>6.1 The Game contains no advertising, attribution, crash-reporting or social-network software from any third party. Of the third-party software components it contains, only RevenueCat's purchase component and Aptabase's statistics component transmit anything. The others run only on your device.</p>
+  <p>6.2 We do not sell Personal Data, share it for advertising, or disclose it to third parties, except as stated in clauses 6.5, 6.10, 7.3 and 8.2.</p>
+  <p>6.3 Your Platform Provider processes Personal Data as an independent controller when you download, pay for, update or review the Game, under its own privacy policy. If the Game is offered for a price, the Platform Provider alone handles the payment. We never receive your name, payment details or account information. We receive aggregated sales and download figures that do not identify you.</p>
+  <p>6.4 If you have chosen in your device settings to share diagnostics and usage information with app developers, your Platform Provider may show us aggregated crash and usage statistics for the Game. They do not identify you, and you can withdraw that choice in your device settings.</p>
+  <p>6.5 <strong>The purchase record.</strong> When the Game starts, when it shows the offer and when you buy or restore the full version, it contacts RevenueCat, Inc. RevenueCat receives a random purchase id that the Game creates on your device, the store's transaction ids and purchase history for the Game, the price and currency, the country of your store account, and the app and system versions. As with any network request, RevenueCat's servers also see your IP address.</p>
+  <p>6.6 The purchase id is not linked to a name, an email address or an account, because the Game has none. We cannot tell who bought the full version. We see totals of purchases and, for each purchase id, what was bought and when.</p>
+  <p>6.7 We use the purchase record only to sell the full version, to unlock it on your device and to restore it on another one. The legal basis is the performance of the contract you enter into when you buy, and, for the check made before any purchase, our legitimate interest in knowing whether to unlock the Game.</p>
+  <p>6.8 RevenueCat, Inc. is a US company and processes the purchase record in the United States on our behalf. The transfer is covered by the standard contractual clauses adopted by Commission Implementing Decision (EU) 2021/914, a copy of which is available on request.</p>
+  <p>6.9 The purchase record is kept for as long as we sell the Game through RevenueCat. To have yours deleted, write to contact@arturwitkowski.com and we will tell you how to find the purchase id on your device.</p>
+  <p>6.10 <strong>Play statistics.</strong> To learn where the Game is too hard, too easy or broken, the Game sends short messages to Aptabase, an analytics service, on servers in the European Union. A message says that the Game was opened, that a night began, which floor was reached, how a night ended (the channel, the room, the difficulty, the time taken, the hearts lost and which enemy ended it), that the purchase offer was shown, and how an attempt to buy or restore ended. With each message go the time, the app version, your device's language setting and a random session number that the Game makes anew each time it starts, keeps only in memory and never stores.</p>
+  <p>6.11 The messages carry no name, no account, no advertising identifier, no device identifier and not the purchase id of clause 6.5, so messages from different sessions cannot be linked to each other or to you. As with any network request, Aptabase's servers see your IP address and the kind of device and system. Aptabase states that it uses the IP address only to work out a country and does not store it.</p>
+  <p>6.12 We see only totals. The legal basis is our legitimate interest in improving the Game with statistics that do not identify anyone. Because nothing links a message to a person, we cannot find, export or delete the messages of one player.</p>
+  <h2 id="s7">7. Personal Data we do receive</h2>
+  <p>7.1 <strong>Correspondence.</strong> If you email us, we receive your email address and whatever you choose to write. We use it only to answer you and to deal with the matter you raise. The legal basis is our legitimate interest in responding to enquiries and, where you exercise a legal right, our legal obligation to respond. We keep correspondence for as long as needed to deal with the matter and then for up to 24 months, unless the law requires or permits a longer period.</p>
+  <p>7.2 <strong>Pre-release testing.</strong> If you join a test of the Game through Apple's TestFlight or a Google Play testing track, the Platform Provider shows us your email address and any feedback you submit. We use it only to run the test and improve the Game. The legal basis is our legitimate interest in testing the Game. The data stays in the Platform Provider's tools and we remove testers when a test ends or on request.</p>
+  <p>7.3 <strong>Recipients.</strong> Our mailbox is provided by Namecheap, Inc., which processes correspondence on our behalf. Namecheap is a US company and may store emails in the United States. The transfer is covered by standard contractual clauses, a copy of which is available on request.</p>
+  <p>7.4 We make no decisions about you by automated means and carry out no profiling.</p>
+  <h2 id="s8">8. The Website</h2>
+  <p>8.1 The Website does not use cookies, analytics or advertising technologies, and loads nothing from other sites.</p>
+  <p>8.2 The Website is hosted by Cloudflare, Inc. When you visit it, Cloudflare necessarily processes your IP address and technical information about your request in order to deliver the page and protect it against abuse. It does so on our behalf. The legal basis is our legitimate interest in the secure delivery of the Website. We do not use this information to identify or profile visitors.</p>
+  <h2 id="s9">9. Children</h2>
+  <p>9.1 The Game is intended for players aged 13 and over and is not directed to children under 13.</p>
+  <p>9.2 Apart from the purchase record in clause 6.5 and the anonymous statistics in clause 6.10, the Game collects no data about any player of any age. If you believe a child has sent us Personal Data by email, tell us at <a href="mailto:contact@arturwitkowski.com">contact@arturwitkowski.com</a> and we will delete it.</p>
+  <h2 id="s10">10. Retention and deletion</h2>
+  <p>10.1 Saved Data remains on your device until you delete it. You can delete it at any time by using ERASE ALL in the Game's settings, by uninstalling the Game, or by clearing the Game's data in your device settings. Deleting it on your device does not delete a copy held in a backup described in clauses 5.2 and 5.3, which you manage through your Google or Apple account.</p>
+  <p>10.2 Because Saved Data never reaches us, we cannot access, export, correct or delete it for you.</p>
+  <p>10.3 Clause 7 states how long we keep the Personal Data we receive.</p>
+  <p>10.4 Clause 6.9 states how long the purchase record is kept. Deleting the Game or its Saved Data does not delete it.</p>
+  <h2 id="s11">11. Your rights</h2>
+  <p>11.1 If the General Data Protection Regulation or the UK GDPR applies to you, you have the right to request access to your Personal Data, its correction or erasure, restriction of its processing and its portability, and the right to object to processing based on legitimate interests. You may exercise these rights by writing to <a href="mailto:contact@arturwitkowski.com">contact@arturwitkowski.com</a>. We will answer within one month. For the purchase record we need the purchase id of clause 6.9 to find yours.</p>
+  <p>11.2 You have the right to complain to a supervisory authority. In Poland this is the President of the Personal Data Protection Office, Prezes Urzędu Ochrony Danych Osobowych, ul. Stawki 2, 00-193 Warszawa. In the United Kingdom it is the Information Commissioner's Office. You may also complain to the authority of the country where you live.</p>
+  <p>11.3 Residents of other jurisdictions, including Brazil and South Korea, may have similar rights under local law and may exercise them in the same way.</p>
+  <p>11.4 <strong>California and other US states.</strong> We do not sell Personal Data and do not share it for cross-context behavioural advertising, and have not done so in the preceding 12 months. We do not use or disclose sensitive personal information. The Game does not track you across apps or websites, so it has no tracking for a Do Not Track or Global Privacy Control signal to switch off. We will not treat you differently for exercising any privacy right.</p>
+  <h2 id="s12">12. Security</h2>
+  <p>12.1 Saved Data is protected by the security of your own device and, in the apps, by the operating system's separation of each app's storage from other apps.</p>
+  <p>12.2 We protect correspondence by restricting access to the mailbox to Artur Witkowski alone and by using a provider that encrypts email in transit where the other mail server supports it.</p>
+  <h2 id="s13">13. Changes to this Policy</h2>
+  <p>13.1 We may amend this Policy, for example if the Game changes. The current version is always published at arturwitkowski.com/please-stand-by/privacy with its effective date.</p>
+  <p>13.2 If a change means the Game would begin to collect Personal Data, we will publish the amended Policy before the change takes effect and update the Game's store listings accordingly.</p>
+  <p>13.3 This Policy exists in English and in Polish. If they differ, the English version prevails.</p>
+  <h2 id="s14">14. Contact</h2>
+  <p class="addr">Artur Witkowski<br />ul. Stefana Batorego 23/7, 81-365 Gdynia, Poland<br />NIP 5862405430, REGON 528542614</p>
+  <p>Write to us in English or Polish at <a href="mailto:contact@arturwitkowski.com">contact@arturwitkowski.com</a>.</p>
+</PleaseStandByPage>
+
+<style>
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; margin: 20px 0 8px; }
+  .sub { margin-left: 22px; }
+</style>

@@ -1,0 +1,302 @@
+---
+// The game's home page, the same in both languages. The pictures are screenshots of the game on an iPhone-sized screen.
+import PleaseStandByPage from './PleaseStandByPage.astro';
+import { PLEASE_STAND_BY_STORES } from '@/data/projects';
+
+interface Props {
+  lang: 'en' | 'pl';
+}
+const { lang } = Astro.props;
+const stores = PLEASE_STAND_BY_STORES;
+const out = Boolean(stores.apple || stores.play);
+
+const w = {
+  en: {
+    title: 'Please Stand By: a roguelike inside a television, for iPhone and Android',
+    description:
+      'Please Stand By is a roguelike for iPhone and Android. He fell asleep in front of the television and you get him out, channel by channel, with nothing but the remote.',
+    h1: ['He fell asleep in front of the television.', 'He woke up on the dark side of it.'],
+    lead: 'A roguelike for your phone. Your only weapon is the TV remote.',
+    soon: 'Coming soon to iPhone and Android.',
+    platforms: 'For iPhone and Android.',
+    soonWord: 'soon',
+    living: 'The living room at night: the television is on, he sits in front of it with his back to us, the cat beside him',
+    shots: [
+      { img: 'fight', label: '6 channels', alt: 'A fight in the ballpark at night, with sluggers, beanballs and a floodlight falling around him', text: 'Every channel has rules of its own.' },
+      { img: 'remote', label: '16 sockets', alt: 'The remote with thirteen keys in its sockets and three new keys to pick from', text: 'Two keys side by side make a combo.' },
+      { img: 'event', label: 'Main event', alt: 'The Weatherman, a felt puppet in a suit, throws a spiral of embers and calls lightning down on him', text: 'Meant to be hard.' },
+    ],
+    findTitle: 'One night will not show you everything',
+    finds: [
+      { n: '24', what: 'rooms' },
+      { n: '30', what: 'puppets' },
+      { n: '59', what: 'keys' },
+      { n: '20', what: 'fusions' },
+      { n: '3', what: 'hours' },
+      { n: '3', what: 'endings' },
+    ],
+    findMore: 'The rest you find yourself.',
+    facts: ['Free to try', 'No ads, one purchase', 'No account', 'Plays offline'],
+    note: '',
+    help: 'Help',
+    mail: ['Write to ', '.'],
+    faq: [
+      { q: 'Where is my progress kept?', a: 'Only on your phone. Delete the game and it is gone.' },
+      { q: 'How do I start over?', a: "The television's menu, SETUP, ERASE ALL." },
+    ],
+  },
+  pl: {
+    title: 'Please Stand By: roguelike w środku telewizora, na iPhone\'a i Androida',
+    description:
+      'Please Stand By to roguelike na iPhone\'a i Androida. Zasnął przed telewizorem, a ty wyciągasz go stamtąd kanał po kanale, mając tylko pilota.',
+    h1: ['Zasnął przed telewizorem.', 'Obudził się po jego ciemnej stronie.'],
+    lead: 'Roguelike na telefon. Twoja jedyna broń to pilot od telewizora.',
+    soon: 'Wkrótce na iPhone\'a i Androida.',
+    platforms: 'Na iPhone\'a i Androida.',
+    soonWord: 'wkrótce',
+    living: 'Salon w nocy: telewizor gra, on siedzi przed nim tyłem do nas, obok kot',
+    shots: [
+      { img: 'fight', label: '6 kanałów', alt: 'Walka na stadionie nocą, wokół niego pałkarze, lecące piłki i spadający reflektor', text: 'Każdy kanał ma własne zasady.' },
+      { img: 'remote', label: '16 gniazd', alt: 'Pilot z trzynastoma klawiszami w gniazdach i trzy nowe klawisze do wyboru', text: 'Dwa klawisze obok siebie to już combo.' },
+      { img: 'event', label: 'Main event', alt: 'The Weatherman, filcowa pacynka w garniturze, rzuca spiralę żaru i ściąga na niego pioruny', text: 'Ma być trudno.' },
+    ],
+    findTitle: 'Jedna noc nie pokaże ci wszystkiego',
+    finds: [
+      { n: '24', what: 'pokoje' },
+      { n: '30', what: 'pacynek' },
+      { n: '59', what: 'klawiszy' },
+      { n: '20', what: 'fuzji' },
+      { n: '3', what: 'godziny' },
+      { n: '3', what: 'zakończenia' },
+    ],
+    findMore: 'Resztę znajdź sam.',
+    facts: ['Za darmo na start', 'Bez reklam, jeden zakup', 'Bez konta', 'Działa offline'],
+    note: 'Gra jest po polsku.',
+    help: 'Pomoc',
+    mail: ['Napisz na ', '.'],
+    faq: [
+      { q: 'Gdzie jest zapis gry?', a: 'Tylko na telefonie. Usuniesz grę, usuniesz zapis.' },
+      { q: 'Jak zacząć od nowa?', a: 'Menu telewizora, SETUP, ERASE ALL.' },
+    ],
+  },
+}[lang];
+
+// the six stations in the colours they have in the game
+const stations = [
+  { name: 'SNOOZELODEON', col: '#ff6fd6' },
+  { name: 'ZNN', col: '#5aa2ff' },
+  { name: 'ESPZ', col: '#4be276' },
+  { name: 'QUIZZZ', col: '#a57dff' },
+  { name: 'EMPTY-V', col: '#f2c230' },
+  { name: 'BUY-BYE', col: '#ff8a3c' },
+];
+
+const badges = [
+  { url: stores.apple, img: '/please-stand-by/app-store-badge.svg', alt: 'Download on the App Store', width: 120, height: 40 },
+  { url: stores.play, img: '/please-stand-by/google-play-badge.png', alt: 'Get it on Google Play', width: 564, height: 168 },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'VideoGame',
+    name: 'Please Stand By',
+    description: w.description,
+    url: `https://arturwitkowski.com${lang === 'pl' ? '/pl' : ''}/please-stand-by/`,
+    image: 'https://arturwitkowski.com/please-stand-by/icon.png',
+    screenshot: 'https://arturwitkowski.com/please-stand-by/og.jpg',
+    genre: 'Roguelike',
+    gamePlatform: ['iOS', 'Android'],
+    applicationCategory: 'GameApplication',
+    operatingSystem: 'iOS, Android',
+    inLanguage: 'en',
+    author: { '@type': 'Person', name: 'Artur Witkowski', url: 'https://arturwitkowski.com/en/' },
+    ...(out ? { sameAs: [stores.apple, stores.play].filter(Boolean) } : {}),
+  },
+];
+---
+
+<PleaseStandByPage lang={lang} page="" title={w.title} description={w.description} jsonLd={jsonLd} wide>
+  <main>
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <h1>{w.h1[0]} <em>{w.h1[1]}</em></h1>
+        <p class="lead">{w.lead}</p>
+        <div class="cta-row">
+          {badges.map((b) =>
+            b.url ? (
+              <a class="store-badge" href={b.url}>
+                <img src={b.img} alt={b.alt} width={b.width} height={b.height} />
+              </a>
+            ) : (
+              <span class="store-badge waiting">
+                <img src={b.img} alt={`${b.alt}, ${w.soonWord}`} width={b.width} height={b.height} />
+              </span>
+            ),
+          )}
+        </div>
+        <p class="fine">{out ? w.platforms : w.soon}</p>
+      </div>
+      <div class="hero-art">
+        <video class="loop" src="/please-stand-by/living.mp4" poster="/please-stand-by/living.webp" width="600" height="1000" muted loop playsinline preload="none" aria-label={w.living}></video>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-row">
+        {[0, 1, 2, 3, 4, 5, 6, 7].map(() => stations.map((st, i) => <span style={`color: ${st.col}`}><b>{i + 1}</b>{st.name}</span>))}
+      </div>
+    </div>
+
+    <section class="wrap shots">
+      {w.shots.map((s) => (
+        <figure>
+          <div class="phone"><video class="loop" src={`/please-stand-by/${s.img}.mp4`} poster={`/please-stand-by/${s.img}.webp`} width="540" height="1168" muted loop playsinline preload="none" aria-label={s.alt}></video></div>
+          <figcaption>
+            <span class="label">{s.label}</span>
+            <p>{s.text}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </section>
+
+    <section class="wrap finds">
+      <h2>{w.findTitle}</h2>
+      <ul>
+        {w.finds.map((f) => (
+          <li class="rise">
+            <span class="num">{f.n}</span>
+            <span class="what">{f.what}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="more rise">{w.findMore}</p>
+    </section>
+
+    <section class="wrap">
+      <ul class="facts">
+        {w.facts.map((f) => <li>{f}</li>)}
+      </ul>
+      {w.note && <p class="fine center">{w.note}</p>}
+    </section>
+
+    <section id="help" class="wrap help">
+      <h2>{w.help}</h2>
+      <p class="mail">{w.mail[0]}<a href="mailto:contact@arturwitkowski.com">contact@arturwitkowski.com</a>{w.mail[1]}</p>
+      <dl>
+        {w.faq.map(({ q, a }) => (
+          <div>
+            <dt>{q}</dt>
+            <dd>{a}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  </main>
+</PleaseStandByPage>
+
+<script is:inline>
+  // The loops play only while they are on screen, and not at all for someone who asked for less motion.
+  (() => {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const loops = document.querySelectorAll('video.loop');
+    if (calm) loops.forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+    if (!('IntersectionObserver' in window)) return;
+    if (!calm) {
+      const seen = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause())), { threshold: 0.25 });
+      // Wait for the page to be drawn and idle before the first video starts, so it does not hold up the first paint.
+      const start = () => loops.forEach((v) => seen.observe(v));
+      const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 300));
+      if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
+    }
+    const rise = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('up'); rise.unobserve(e.target); } }), { threshold: 0.2 });
+    document.querySelectorAll('.rise').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + 'ms'; rise.observe(el); });
+    document.documentElement.classList.add('js');
+  })();
+</script>
+
+<style>
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  /* Hero: the living room is the game's own title screen, so it is the picture here too */
+  .hero { display: grid; gap: 28px; align-items: center; padding-top: 4px; }
+  .hero-art { order: -1; margin: 0 -20px; height: min(60vh, 166.67vw); overflow: hidden; -webkit-mask-image: linear-gradient(#000 86%, transparent); mask-image: linear-gradient(#000 86%, transparent); }
+  .hero-art video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 92%; }
+  @media (min-width: 860px) {
+    .hero { grid-template-columns: 1fr 400px; gap: 56px; padding-top: 28px; }
+    .hero-art { order: 0; margin: 0; height: auto; border-radius: 28px; -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
+    .hero-art video { height: auto; }
+  }
+  h1 { font-size: clamp(31px, 4.3vw, 50px); line-height: 1.08; margin: 0 0 20px; text-wrap: balance; }
+  h1 em { display: block; font-style: normal; color: var(--yellow); }
+  .lead { font-size: 19px; line-height: 1.55; margin: 0 0 28px; max-width: 31em; }
+  .fine { margin: 14px 0 0; font-size: 15px; color: var(--soft); }
+  .center { text-align: center; }
+
+  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  /* Apple's and Google's own badges, unchanged, at the same height. Until the game is in a store they are dimmed and lead nowhere. */
+  .store-badge { display: inline-flex; transition: transform 0.2s ease; }
+  .store-badge img { display: block; height: 52px; width: auto; }
+  a.store-badge:hover { transform: translateY(-2px); }
+  .store-badge.waiting { opacity: 0.45; cursor: default; }
+
+  /* Three screens */
+  .shots { display: grid; gap: 32px; grid-template-columns: repeat(3, 1fr); padding-top: 96px; }
+  figure { margin: 0; display: grid; gap: 22px; justify-items: center; align-content: start; }
+  /* On a phone the three screens are one row to swipe through, so the page stays short */
+  @media (max-width: 759px) {
+    .shots {
+      display: flex; gap: 18px; padding: 64px 20px 0; overflow-x: auto; scroll-snap-type: x mandatory;
+      scroll-padding-left: 20px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .shots::-webkit-scrollbar { display: none; }
+    figure { flex: 0 0 68%; scroll-snap-align: start; justify-items: start; }
+  }
+  .phone {
+    width: min(100%, 290px); border: 7px solid #141a33; border-radius: 34px; overflow: hidden; background: #000;
+    box-shadow: 0 0 0 1px #2a3464, 0 30px 60px -30px #000;
+  }
+  .phone video { display: block; width: 100%; height: auto; }
+  figcaption { width: 100%; max-width: 290px; }
+  figcaption p { margin: 10px 0 0; }
+  .label {
+    display: inline-block; font-family: 'Press Start 2P', monospace; font-size: 11px; line-height: 1; letter-spacing: 0.04em;
+    text-transform: uppercase; color: var(--yellow); padding-bottom: 9px;
+    /* the logo's three stripes */
+    background: linear-gradient(var(--yellow), var(--yellow)) 0 calc(100% - 4px) / 100% 2px no-repeat,
+      linear-gradient(var(--orange), var(--orange)) 0 calc(100% - 2px) / 100% 2px no-repeat,
+      linear-gradient(var(--red), var(--red)) 0 100% / 100% 2px no-repeat;
+  }
+
+  /* The six stations run past like a set being tuned */
+  .ticker { margin-top: 56px; overflow: hidden; border-block: 1px solid var(--line); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .ticker-row { display: flex; width: max-content; animation: tick 28s linear infinite; }
+  .ticker span { display: inline-flex; align-items: baseline; gap: 12px; padding: 16px 28px; font-family: 'Righteous', sans-serif; font-size: 22px; letter-spacing: 0.04em; white-space: nowrap; }
+  .ticker b { font-family: 'Press Start 2P', monospace; font-size: 11px; font-weight: 400; opacity: 0.75; }
+  @keyframes tick { to { transform: translateX(-12.5%); } }
+  @media (prefers-reduced-motion: reduce) { .ticker-row { animation: none; } }
+
+  .finds { padding-top: 96px; }
+  .finds h2 { font-size: clamp(26px, 3.4vw, 38px); line-height: 1.12; margin: 0 0 34px; max-width: 18em; text-wrap: balance; }
+  .finds ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 400px) { .finds ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 760px) { .finds ul { grid-template-columns: repeat(6, 1fr); gap: 14px; } }
+  .finds li { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 6px 16px; text-align: center; }
+  .num { font-family: 'Righteous', sans-serif; font-size: clamp(40px, 6vw, 58px); line-height: 1; color: var(--yellow); display: block; }
+  .what { display: block; margin-top: 10px; font-family: 'Press Start 2P', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .finds li p { margin: 12px 0 0; font-size: 15px; line-height: 1.5; color: var(--soft); }
+  .more { margin: 30px 0 0; font-family: 'Righteous', sans-serif; font-size: 20px; color: var(--orange); }
+  :global(.js) .rise { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  :global(.js) .rise.up { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { :global(.js) .rise { opacity: 1; transform: none; transition: none; } }
+
+  .facts { list-style: none; padding: 0; margin: 80px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .facts li { padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-weight: 600; font-size: 15px; }
+
+  .help { padding-top: 80px; padding-bottom: 72px; max-width: 760px; scroll-margin-top: 16px; }
+  .help h2 { font-size: 30px; line-height: 1.1; margin: 0 0 14px; }
+  .mail { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; margin: 0 0 8px; }
+  dl { margin: 0; }
+  dt { font-weight: 700; margin-top: 22px; }
+  dd { margin: 4px 0 0; color: var(--soft); }
+</style>

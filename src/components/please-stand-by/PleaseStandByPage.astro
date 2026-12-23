@@ -1,0 +1,151 @@
+---
+// Pages of the game Please Stand By: its home and support page, in English under /please-stand-by/ and in Polish
+// under /pl/please-stand-by/, and the privacy policy beside each. Colours and fonts are the game's own,
+// and the pages are dark whatever the visitor's system says, because the game is.
+interface Props {
+  lang: 'en' | 'pl';
+  title: string;
+  description: string;
+  // the page without the language prefix, e.g. "privacy"; "" is the game's home page
+  page: '' | 'privacy';
+  // the home page lays out its own full-width sections; the policy reads in one narrow column
+  wide?: boolean;
+  // schema.org objects for this page, printed as one JSON-LD script
+  jsonLd?: object[];
+}
+const { lang, title, description, page, wide = false, jsonLd = [] } = Astro.props;
+const base = 'https://arturwitkowski.com';
+// Cloudflare Pages serves folders with a trailing slash and redirects the bare path there
+const home = (l: 'en' | 'pl') => `${l === 'pl' ? '/pl' : ''}/please-stand-by/`;
+const at = (l: 'en' | 'pl') => (page === 'privacy' ? `${home(l)}privacy/` : home(l));
+const privacy = `${home(lang)}privacy/`;
+const path = at(lang);
+const other = lang === 'en' ? 'pl' : 'en';
+const image = `${base}/please-stand-by/og.jpg`;
+const words = {
+  en: { home: 'Game', privacy: 'Privacy', switch: 'Polski', by: 'Made by' },
+  pl: { home: 'Gra', privacy: 'Prywatność', switch: 'English', by: 'Autor:' },
+}[lang];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={base + path} />
+    <link rel="alternate" hreflang="en" href={base + at('en')} />
+    <link rel="alternate" hreflang="pl" href={base + at('pl')} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={base + path} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Please Stand By" />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={image} />
+    {jsonLd.length > 0 && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <meta name="theme-color" content="#010718" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/please-stand-by/icon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/please-stand-by/icon.png" />
+    <link rel="preload" href="/please-stand-by/righteous-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <style is:global>
+      /* Righteous and Press Start 2P are the game's own fonts, under the SIL Open Font License (the two OFL files beside them) */
+      @font-face {
+        font-family: 'Righteous'; font-display: swap;
+        src: url('/please-stand-by/righteous-latin.woff2') format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Righteous'; font-display: swap;
+        src: url('/please-stand-by/righteous-latin-ext.woff2') format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0, U+2113;
+      }
+      @font-face {
+        font-family: 'Press Start 2P'; font-display: swap;
+        src: url('/please-stand-by/press-start-2p.woff2') format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Press Start 2P'; font-display: swap;
+        src: url('/please-stand-by/press-start-2p-latin-ext.woff2') format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0, U+2113;
+      }
+      :root {
+        --bg: #010718; --card: #0b1330; --ink: #f1e9d8; --soft: #9299b5; --line: #1d2750;
+        --yellow: #f8d020; --orange: #f0801c; --red: #e02000; --accent: var(--yellow);
+        color-scheme: dark;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0; background: var(--bg); color: var(--ink);
+        font: 17px/1.6 -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, .brand { font-family: 'Righteous', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 400; }
+      a { color: var(--accent); }
+      img { max-width: 100%; height: auto; }
+      .soft { color: var(--soft); }
+
+      .site-header {
+        max-width: 1080px; margin: 0 auto; padding: 14px 20px;
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      }
+      .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font-size: 21px; letter-spacing: 0.01em; white-space: nowrap; }
+      .brand img { display: block; height: 76px; width: auto; }
+      .site-nav { display: flex; gap: 20px; font-weight: 600; font-size: 15px; }
+      .site-nav a { color: var(--ink); text-decoration: none; }
+      .site-nav a:hover, .site-nav a[aria-current='page'] { color: var(--accent); }
+      @media (max-width: 480px) {
+        .brand { font-size: 18px; gap: 10px; }
+        .brand img { height: 58px; }
+        .site-nav { gap: 14px; font-size: 14px; }
+        /* the footer has it too */
+        .site-nav .optional { display: none; }
+      }
+
+      .narrow { max-width: 760px; margin: 0 auto; padding: 8px 20px 64px; }
+      .narrow h1 { font-size: 36px; line-height: 1.1; margin: 0 0 8px; }
+      .narrow h2 { font-size: 22px; line-height: 1.25; margin: 38px 0 10px; scroll-margin-top: 16px; }
+      .narrow p { margin: 0 0 12px; }
+      .narrow ul { margin: 0 0 12px; padding-left: 24px; }
+      .narrow li { margin: 4px 0; }
+      .addr { margin: 10px 0 14px 20px; }
+      @media (max-width: 560px) { .narrow h1 { font-size: 30px; } }
+
+      .site-footer {
+        max-width: 1080px; margin: 0 auto; padding: 24px 20px 48px; color: var(--soft); font-size: 15px;
+        display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between;
+        border-top: 1px solid var(--line);
+      }
+      .site-footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href={home(lang)}>
+        <img src="/please-stand-by/logo.webp" alt="Please Stand By" width="360" height="231" />
+      </a>
+      <nav class="site-nav" aria-label="Please Stand By">
+        <a class={page === '' ? 'optional' : undefined} href={privacy} aria-current={page === 'privacy' ? 'page' : undefined}>{words.privacy}</a>
+        <a href={at(other)} hreflang={other} lang={other}>{words.switch}</a>
+      </nav>
+    </header>
+    {wide ? <slot /> : <main class="narrow"><slot /></main>}
+    <footer class="site-footer">
+      <nav aria-label="Footer">
+        <a href={home(lang)}>{words.home}</a>
+        <a href={privacy}>{words.privacy}</a>
+        <a href="mailto:contact@arturwitkowski.com">contact@arturwitkowski.com</a>
+      </nav>
+      <span>{words.by} <a href={lang === 'pl' ? '/pl/' : '/en/'}>Artur Witkowski</a></span>
+    </footer>
+  </body>
+</html>

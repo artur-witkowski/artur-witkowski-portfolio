@@ -26,6 +26,13 @@ export interface Project {
 // Midnight Pantry's Apple ID from App Store Connect (appstoreconnect.apple.com/apps/<id>)
 const MIDNIGHT_PANTRY_APP_STORE_ID = '6836689640';
 
+// Please Stand By is not in the stores yet. Paste its two store pages here once it is:
+// the buttons on the game's page and on its card on the home page read them from here.
+export const PLEASE_STAND_BY_STORES = { apple: '', play: '' };
+const pleaseStandByStores: NonNullable<Project['stores']> = [];
+if (PLEASE_STAND_BY_STORES.apple) pleaseStandByStores.push({ label: 'iPhone', url: PLEASE_STAND_BY_STORES.apple, icon: 'apple' });
+if (PLEASE_STAND_BY_STORES.play) pleaseStandByStores.push({ label: 'Android', url: PLEASE_STAND_BY_STORES.play, icon: 'play' });
+
 export const projects: Project[] = [
   {
     slug: 'lockabulary',
@@ -87,6 +94,24 @@ export const projects: Project[] = [
     image: '/projects/getdiet.webp',
     imageSmall: '/projects/getdiet-1200.webp',
     field: 'linear-gradient(135deg, #128a52 0%, #6fdca6 100%)',
+  },
+  {
+    slug: 'please-stand-by',
+    name: 'Please Stand By',
+    description: {
+      pl: 'Roguelike na iOS i Androida. Facet zasnął przed telewizorem i obudził się w środku. Każdy kanał to piętro pokoi z filcowymi pacynkami i bossem, a bronią jest pilot. Znalezione klawisze wkładasz w jego 16 gniazd i o sile strzału decyduje to, które leżą obok siebie.',
+      en: 'Roguelike for iOS and Android. A man fell asleep in front of the television and woke up inside it. Every channel is a floor of rooms with felt puppets and a boss, and the weapon is the remote. The keys you find go into its 16 sockets, and which ones sit side by side decides how hard it hits.',
+    },
+    stack: ['TypeScript', 'Canvas 2D', 'WebGL', 'Vite', 'Capacitor', 'Bun', 'Playwright', 'Claude Code'],
+    url: '/please-stand-by/',
+    type: 'solo',
+    highlights: ['Own 2D engine on canvas, with a WebGL twin for Android', 'Three model players test whole nights in headless Chrome', 'Saves mirrored to the app\'s preferences'],
+    accent: '#F8D020',
+    icon: '/projects/icons/please-stand-by.webp',
+    image: '/projects/please-stand-by.webp',
+    imageSmall: '/projects/please-stand-by-1200.webp',
+    backdrop: '#0B1330',
+    stores: pleaseStandByStores,
   },
   {
     slug: 'midnight-pantry',
