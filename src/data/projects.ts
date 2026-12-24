@@ -26,9 +26,12 @@ export interface Project {
 // Midnight Pantry's Apple ID from App Store Connect (appstoreconnect.apple.com/apps/<id>)
 const MIDNIGHT_PANTRY_APP_STORE_ID = '6836689640';
 
-// Please Stand By is not in the stores yet. Paste its two store pages here once it is:
-// the buttons on the game's page and on its card on the home page read them from here.
-export const PLEASE_STAND_BY_STORES = { apple: '', play: '' };
+// Please Stand By's two store pages, out on both since 24 Dec 2026. The buttons on the game's page, its card on
+// the home page and the redirect at /psb read them from here.
+export const PLEASE_STAND_BY_STORES = {
+  apple: 'https://apps.apple.com/app/id6851085226',
+  play: 'https://play.google.com/store/apps/details?id=com.arturwitkowski.pleasestandby',
+};
 const pleaseStandByStores: NonNullable<Project['stores']> = [];
 if (PLEASE_STAND_BY_STORES.apple) pleaseStandByStores.push({ label: 'iPhone', url: PLEASE_STAND_BY_STORES.apple, icon: 'apple' });
 if (PLEASE_STAND_BY_STORES.play) pleaseStandByStores.push({ label: 'Android', url: PLEASE_STAND_BY_STORES.play, icon: 'play' });

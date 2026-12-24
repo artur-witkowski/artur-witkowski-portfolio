@@ -1,0 +1,93 @@
+---
+// The one link for every social profile and post: /psb sends an iPhone to the App Store and an Android phone to
+// Google Play, and anything else sees both badges and a QR code. ?s=tiktok, ?s=ig, ?s=yt and the like name the
+// source, which reaches Play Console as utm_source. The App Store gets no source, because its campaign links need
+// the provider token from App Store Connect.
+import { PLEASE_STAND_BY_STORES as stores } from '@/data/projects';
+
+const title = 'Please Stand By: TV Roguelike';
+const description = 'You fell asleep by the TV. Now you are inside it. Free on iPhone and Android.';
+const base = 'https://arturwitkowski.com';
+const image = `${base}/please-stand-by/og.jpg`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <script is:inline define:vars={{ apple: stores.apple, play: stores.play }}>
+      (() => {
+        const ua = navigator.userAgent;
+        const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        const android = /Android/i.test(ua);
+        const s = (new URLSearchParams(location.search).get('s') || 'link').replace(/[^\w-]/g, '').slice(0, 40);
+        if (ios && apple) location.replace(apple);
+        else if (android && play)
+          location.replace(play + '&referrer=' + encodeURIComponent('utm_source=' + s + '&utm_medium=social&utm_campaign=psb'));
+      })();
+    </script>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={`${base}/please-stand-by/`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={`${base}/psb`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Please Stand By" />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={image} />
+    <meta name="theme-color" content="#010718" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/please-stand-by/icon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/please-stand-by/icon.png" />
+    <style>
+      @font-face {
+        font-family: 'Press Start 2P'; font-display: swap;
+        src: url('/please-stand-by/press-start-2p.woff2') format('woff2');
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; }
+      body {
+        min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px;
+        padding: 32px 20px; background: #010718; color: #f1e9d8; text-align: center;
+        font: 16px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+      }
+      .logo { width: min(340px, 78vw); height: auto; display: block; }
+      .wait { font-family: 'Press Start 2P', monospace; font-size: 11px; letter-spacing: 0.08em; color: #9299b5; margin: 0; }
+      .wait span { animation: blink 1.2s steps(1) infinite; }
+      @keyframes blink { 50% { opacity: 0; } }
+      .badges { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; align-items: center; }
+      .badges img { display: block; height: 54px; width: auto; }
+      .badges a { transition: transform 0.2s ease; }
+      .badges a:hover { transform: translateY(-2px); }
+      .qr { display: none; flex-direction: column; align-items: center; gap: 10px; color: #9299b5; font-size: 14px; }
+      .qr img { width: 168px; height: 168px; border-radius: 10px; }
+      @media (hover: hover) and (pointer: fine) { .qr { display: flex; } }
+      .more { color: #9299b5; font-size: 14px; }
+      .more a { color: #f8d020; }
+      @media (prefers-reduced-motion: reduce) { .wait span { animation: none; } }
+    </style>
+  </head>
+  <body>
+    <img class="logo" src="/please-stand-by/logo.webp" alt="Please Stand By" width="900" height="588" />
+    <p class="wait">TUNING IN<span>...</span></p>
+    <div class="badges">
+      {stores.apple && (
+        <a href={stores.apple}><img src="/please-stand-by/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" /></a>
+      )}
+      {stores.play && (
+        <a href={stores.play}><img src="/please-stand-by/google-play-badge.png" alt="Get it on Google Play" width="564" height="168" /></a>
+      )}
+    </div>
+    <div class="qr">
+      <img src="/please-stand-by/qr.svg" alt="QR code of this page" width="168" height="168" />
+      Scan it with your phone.
+    </div>
+    <p class="more"><a href="/please-stand-by/">More about the game</a></p>
+  </body>
+</html>

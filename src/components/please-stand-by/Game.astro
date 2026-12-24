@@ -19,6 +19,7 @@ const w = {
     lead: 'A roguelike for your phone. Your only weapon is the TV remote.',
     soon: 'Coming soon to iPhone and Android.',
     platforms: 'For iPhone and Android.',
+    androidFirst: 'On Android now. iPhone soon.',
     soonWord: 'soon',
     living: 'The living room at night: the television is on, he sits in front of it with his back to us, the cat beside him',
     shots: [
@@ -53,6 +54,7 @@ const w = {
     lead: 'Roguelike na telefon. Twoja jedyna broń to pilot od telewizora.',
     soon: 'Wkrótce na iPhone\'a i Androida.',
     platforms: 'Na iPhone\'a i Androida.',
+    androidFirst: 'Już na Androidzie. iPhone wkrótce.',
     soonWord: 'wkrótce',
     living: 'Salon w nocy: telewizor gra, on siedzi przed nim tyłem do nas, obok kot',
     shots: [
@@ -135,7 +137,7 @@ const jsonLd = [
             ),
           )}
         </div>
-        <p class="fine">{out ? w.platforms : w.soon}</p>
+        <p class="fine">{stores.apple && stores.play ? w.platforms : stores.play ? w.androidFirst : w.soon}</p>
       </div>
       <div class="hero-art">
         <video class="loop" src="/please-stand-by/living.mp4" poster="/please-stand-by/living.webp" width="600" height="1000" muted loop playsinline preload="none" aria-label={w.living}></video>
